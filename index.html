@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Varshu</title>
+
+  <!-- Open Graph / WhatsApp Preview Meta Tags -->
+  <meta property="og:title" content="Happy Birthday, Varshu" />
+  <meta property="og:description" content="A special birthday note for Varshu — December 13, 2026" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Happy Birthday, Varshu" />
+  <meta name="twitter:description" content="A special birthday note for Varshu — December 13, 2026" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFDF9;
+      --surface-elevated: rgba(255, 253, 249, 0.96);
+      --ink: #1F1C18;
+      --muted: #6E655B;
+      --accent: #B48E54;
+      --accent-soft: rgba(180, 142, 84, 0.14);
+      --border: #E8E0D4;
+      --border-strong: #D6C9B6;
+      --seal-bg: #8C3D35;
+      --seal-ring: #A9544B;
+      --seal-ink: #F8EFE6;
+      --shadow: 0 24px 60px -24px rgba(31, 28, 24, 0.14), 0 4px 16px -4px rgba(31, 28, 24, 0.05);
+      --particle: 180, 142, 84;
+    }
+
+    body[data-theme="midnight"] {
+      --bg: #111216;
+      --surface: #181A20;
+      --surface-elevated: rgba(24, 26, 32, 0.96);
+      --ink: #F2ECE1;
+      --muted: #A19A8E;
+      --accent: #D4B47B;
+      --accent-soft: rgba(212, 180, 123, 0.14);
+      --border: #282B34;
+      --border-strong: #3A3E4B;
+      --seal-bg: #B48E54;
+      --seal-ring: #D4B47B;
+      --seal-ink: #161513;
+      --shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+      --particle: 218, 188, 130;
+    }
+
+    body[data-theme="sage"] {
+      --bg: #F1F4EF;
+      --surface: #FAFCF9;
+      --surface-elevated: rgba(250, 252, 249, 0.96);
+      --ink: #1C2620;
+      --muted: #5C6B61;
+      --accent: #6E8570;
+      --accent-soft: rgba(110, 133, 112, 0.14);
+      --border: #DAE2D8;
+      --border-strong: #C2CEC0;
+      --seal-bg: #4F6654;
+      --seal-ring: #6E8570;
+      --seal-ink: #F5F8F4;
+      --shadow: 0 24px 60px -24px rgba(28, 38, 32, 0.13), 0 4px 16px -4px rgba(28, 38, 32, 0.05);
+      --particle: 110, 133, 112;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.55s ease, color 0.55s ease;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
+      background-size: 18px 18px;
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stationery-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .inner-frame {
+      border: 1px solid var(--border);
+      transition: border-color 0.55s ease;
+    }
+
+    /* Stage transitions */
+    .stage-panel {
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-hidden {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .stage-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Wax seal button */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, var(--seal-ring), var(--seal-bg) 72%);
+      color: var(--seal-ink);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    }
+
+    .wax-seal:active {
+      transform: scale(0.96);
+    }
+
+    /* Flame animation */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-0.8deg); opacity: 0.96; }
+      25% { transform: scale(1.03, 0.97) rotate(1.1deg); opacity: 1; }
+      50% { transform: scale(0.97, 1.04) rotate(-0.6deg); opacity: 0.92; }
+      75% { transform: scale(1.02, 0.99) rotate(0.9deg); opacity: 0.98; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.32; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.08); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0; transform: translateY(4px) scale(0.9); }
+      20% { opacity: 0.55; }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.15); }
+    }
+
+    .flame-group {
+      transform-origin: 40px 36px;
+      animation: flicker 2.8s ease-in-out infinite;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .flame-out {
+      animation: none;
+      opacity: 0;
+      transform: scale(0.2);
+    }
+
+    .candle-glow {
+      transform-origin: 40px 26px;
+      animation: glowPulse 3.2s ease-in-out infinite;
+      transition: opacity 0.5s ease;
+    }
+
+    .candle-glow-out {
+      animation: none;
+      opacity: 0;
+    }
+
+    .smoke-path {
+      opacity: 0;
+      transform-origin: 40px 34px;
+    }
+
+    .smoke-active {
+      animation: smokeRise 2.2s ease-out forwards;
+    }
+
+    @keyframes wishFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish-fade-in {
+      animation: wishFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-panel {
+      background-color: var(--surface-elevated);
+      border-left: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .field-input {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.3s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field-locked {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+
+    .subtle-btn {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .subtle-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .primary-pill {
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      background-color: transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .primary-pill:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .primary-pill:active {
+      transform: scale(0.98);
+    }
+
+    .whatsapp-btn {
+      background-color: #1F7A4C;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 18px -6px rgba(31, 122, 76, 0.45);
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #196840;
+    }
+
+    .whatsapp-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Toast */
+    #toast {
+      background-color: var(--ink);
+      color: var(--surface);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body data-theme="ivory">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Controls -->
+  <header id="topBar" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-4 sm:px-8 py-4 sm:py-5 pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="replayBtn" type="button" class="subtle-btn hidden items-center gap-1.5 rounded-full px-4 py-2.5 text-xs tracking-wide min-h-[40px] cursor-pointer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Cover</span>
+      </button>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="soundBtn" type="button" aria-label="Toggle gentle chime sound" class="subtle-btn flex items-center justify-center rounded-full w-10 h-10 cursor-pointer" title="Gentle sound">
+        <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundOffIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <button id="editBtn" type="button" class="subtle-btn flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs tracking-wide min-h-[40px] cursor-pointer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Personalize</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-20">
+    <div class="relative w-full max-w-xl">
+
+      <!-- Stage 1: Sealed Cover -->
+      <section id="coverStage" class="stage-panel stage-visible">
+        <div class="stationery-card rounded-2xl p-3 sm:p-4">
+          <div class="inner-frame rounded-xl px-6 sm:px-12 py-14 sm:py-16 flex flex-col items-center text-center">
+            <!-- Minimal botanical sprig -->
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" class="mb-6" aria-hidden="true">
+              <path d="M18 30V8" stroke="var(--accent)" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M18 19C13.5 18.5 10.5 15.5 10 11.5C14 11.5 17 14 18 19Z" stroke="var(--accent)" stroke-width="1.1" stroke-linejoin="round"/>
+              <path d="M18 15C22.5 14.5 25.5 11.5 26 7.5C22 7.5 19 10 18 15Z" stroke="var(--accent)" stroke-width="1.1" stroke-linejoin="round"/>
+              <circle cx="18" cy="6" r="1.2" fill="var(--accent)"/>
+            </svg>
+
+            <p class="text-[11px] uppercase tracking-[0.26em] mb-3" style="color: var(--muted);">
+              A BIRTHDAY NOTE
+            </p>
+
+            <h1 id="coverTitle" class="font-serif-display text-4xl sm:text-5xl font-normal tracking-tight mb-3">
+              For Varshu
+            </h1>
+
+            <p id="coverDate" class="text-xs tracking-[0.16em] uppercase mb-10" style="color: var(--muted);">
+              December 13, 2026
+            </p>
+
+            <button id="openCardBtn" type="button" class="wax-seal w-24 h-24 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2" style="--tw-ring-color: var(--accent);">
+              <span class="font-serif-display italic text-xl sm:text-lg leading-none">Open</span>
+            </button>
+
+            <p class="mt-6 text-[11px] tracking-wide" style="color: var(--muted);">
+              Tap the seal to read
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 2: Opened Birthday Card -->
+      <section id="cardStage" class="stage-panel stage-hidden" aria-hidden="true">
+        <article class="stationery-card rounded-2xl p-3 sm:p-4">
+          <div class="inner-frame rounded-xl px-6 sm:px-12 py-10 sm:py-14 text-center">
+            <p id="cardEyebrow" class="text-[11px] uppercase tracking-[0.26em] mb-4" style="color: var(--muted);">
+              A quiet note for your day
+            </p>
+
+            <h1 id="cardHeadline" class="font-serif-display text-4xl sm:text-6xl font-normal leading-[1.08] tracking-tight mb-6">
+              Happy Birthday, <span class="italic" style="color: var(--accent);">Varshu</span>.
+            </h1>
+
+            <!-- Delicate hairline divider -->
+            <div class="flex items-center justify-center gap-3 mb-7" aria-hidden="true">
+              <span class="h-px w-10" style="background-color: var(--border-strong);"></span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
+              <span class="h-px w-10" style="background-color: var(--border-strong);"></span>
+            </div>
+
+            <p id="cardMessage" class="font-serif-display text-xl sm:text-2xl leading-relaxed max-w-md mx-auto mb-8 whitespace-pre-line" style="color: var(--ink);"></p>
+
+            <div id="signoffBlock" class="mb-10">
+              <p id="cardSignoff" class="text-xs uppercase tracking-[0.2em]" style="color: var(--muted);">
+                Warmly,
+              </p>
+              <p id="cardSender" class="font-serif-display italic text-2xl mt-1"></p>
+            </div>
+
+            <!-- Minimalist Candle Ritual -->
+            <div class="pt-7 border-t flex flex-col items-center" style="border-color: var(--border);">
+              <button id="candleTrigger" type="button" class="group flex flex-col items-center focus:outline-none cursor-pointer p-2" aria-label="Make a wish and blow out the birthday candle">
+                <svg width="80" height="96" viewBox="0 0 80 96" fill="none" class="overflow-visible mb-3" aria-hidden="true">
+                  <!-- Soft ambient glow -->
+                  <circle id="candleGlow" class="candle-glow" cx="40" cy="24" r="22" fill="url(#flameGlowGrad)" />
+                  <defs>
+                    <radialGradient id="flameGlowGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#E7B76B" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#E7B76B" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="flameGrad" x1="40" y1="10" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF7DC" />
+                      <stop offset="55%" stop-color="#EAB661" />
+                      <stop offset="100%" stop-color="#C97B36" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Smoke curl after blowing out -->
+                  <path id="smokePath" class="smoke-path" d="M40 36 C37 30, 44 25, 39 18 C36 13, 42 8, 40 3" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" fill="none" />
+
+                  <!-- Flame -->
+                  <g id="flameGroup" class="flame-group">
+                    <path d="M40 12 C44.5 19.5, 45.5 27, 40 35 C34.5 27, 35.5 19.5, 40 12 Z" fill="url(#flameGrad)" />
+                    <path d="M40 21 C42 25, 42.2 29, 40 33.5 C37.8 29, 38 25, 40 21 Z" fill="#FFFDF5" opacity="0.85" />
+                  </g>
+
+                  <!-- Wick -->
+                  <line x1="40" y1="35" x2="40" y2="41" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+
+                  <!-- Taper candle body -->
+                  <rect x="34" y="41" width="12" height="44" rx="2.5" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />
+                  <path d="M34 45 C36.5 47, 38.5 44, 40 46 C41.5 48, 43.5 45, 46 46.5" stroke="var(--accent)" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+
+                  <!-- Minimalist saucer line -->
+                  <line x1="22" y1="86" x2="58" y2="86" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+
+                <span id="wishButtonLabel" class="primary-pill rounded-full px-5 py-2.5 text-xs tracking-wide font-medium">
+                  Make a wish &amp; blow out the candle
+                </span>
+              </button>
+
+              <!-- Wish Reveal Block (shown when candle is blown out) -->
+              <div id="wishReplyBlock" class="mt-3 hidden max-w-md mx-auto">
+                <p id="wishCounter" class="text-[11px] uppercase tracking-[0.22em] mb-2" style="color: var(--accent);"></p>
+                <p id="wishReply" class="font-serif-display italic text-lg sm:text-xl leading-relaxed max-w-md mx-auto" style="color: var(--ink);"></p>
+                <button id="relightBtn" type="button" class="primary-pill mt-5 rounded-full px-5 py-2.5 text-xs tracking-wide cursor-pointer">
+                  Relight candle for next wish
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Subtle footer (double-click to restore editor in gift view) -->
+    <footer id="subtleFooter" class="mt-8 text-center select-none py-2 px-4">
+      <p id="footerHint" class="text-[11px] tracking-[0.14em] uppercase opacity-50" style="color: var(--muted);">
+        Made with care
+      </p>
+    </footer>
+  </main>
+
+  <!-- Personalize Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-30 bg-black/25 opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <aside id="editorDrawer" class="drawer-panel fixed top-0 right-0 bottom-0 z-40 w-full max-w-sm translate-x-full flex flex-col" aria-label="Personalize birthday note">
+    <div class="flex items-center justify-between px-6 py-5 border-b" style="border-color: var(--border);">
+      <div>
+        <h2 class="font-serif-display text-2xl font-medium">Personalize</h2>
+        <p class="text-xs" style="color: var(--muted);">Changes update live on the card.</p>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close panel" class="subtle-btn w-10 h-10 rounded-full flex items-center justify-center cursor-pointer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+      <!-- Locked Static Recipient -->
+      <div>
+        <label for="inputRecipientLocked" class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--muted);">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Recipient (locked)</span>
+        </label>
+        <input id="inputRecipientLocked" type="text" value="Varshu" readonly disabled class="field-locked w-full rounded-lg px-3.5 py-2.5 text-sm font-medium" />
+      </div>
+
+      <div>
+        <label for="inputEyebrow" class="block text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--muted);">
+          Opening Line
+        </label>
+        <input id="inputEyebrow" type="text" maxlength="60" class="field-input w-full rounded-lg px-3.5 py-2.5 text-sm" />
+      </div>
+
+      <div>
+        <label for="inputMessage" class="block text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--muted);">
+          Your Note
+        </label>
+        <textarea id="inputMessage" rows="4" maxlength="420" class="field-input w-full rounded-lg px-3.5 py-2.5 text-sm leading-relaxed resize-none"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="inputSignoff" class="block text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--muted);">
+            Sign-off
+          </label>
+          <input id="inputSignoff" type="text" maxlength="30" class="field-input w-full rounded-lg px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label for="inputSender" class="block text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--muted);">
+            Your Name
+          </label>
+          <input id="inputSender" type="text" maxlength="35" placeholder="Optional" class="field-input w-full rounded-lg px-3.5 py-2.5 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <span class="block text-[11px] uppercase tracking-[0.16em] mb-2" style="color: var(--muted);">
+          Paper &amp; Palette
+        </span>
+        <div class="grid grid-cols-3 gap-2" role="group" aria-label="Select theme">
+          <button type="button" data-theme-choice="ivory" class="theme-choice rounded-lg border px-3 py-3 text-xs flex flex-col items-center gap-1.5 cursor-pointer">
+            <span class="w-4 h-4 rounded-full border border-black/15" style="background: #FAF7F2;"></span>
+            <span>Ivory</span>
+          </button>
+          <button type="button" data-theme-choice="midnight" class="theme-choice rounded-lg border px-3 py-3 text-xs flex flex-col items-center gap-1.5 cursor-pointer">
+            <span class="w-4 h-4 rounded-full border border-white/20" style="background: #181A20;"></span>
+            <span>Midnight</span>
+          </button>
+          <button type="button" data-theme-choice="sage" class="theme-choice rounded-lg border px-3 py-3 text-xs flex flex-col items-center gap-1.5 cursor-pointer">
+            <span class="w-4 h-4 rounded-full border border-black/15" style="background: #E4ECE2;"></span>
+            <span>Sage</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 py-4 border-t space-y-2.5" style="border-color: var(--border);">
+      <!-- Primary WhatsApp Share Anchor -->
+      <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-btn w-full rounded-full py-3 px-4 text-xs font-medium tracking-wide cursor-pointer flex items-center justify-center gap-2 min-h-[44px]">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Share on WhatsApp</span>
+      </a>
+
+      <button id="copyLinkBtn" type="button" class="w-full rounded-full py-2.5 px-4 text-xs font-medium tracking-wide cursor-pointer transition-opacity hover:opacity-90 min-h-[40px]" style="background-color: var(--ink); color: var(--surface);">
+        Copy Link
+      </button>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button id="giftViewBtn" type="button" class="subtle-btn rounded-full py-2.5 px-3 text-xs cursor-pointer min-h-[40px]">
+          Preview Clean Gift View
+        </button>
+        <button id="resetBtn" type="button" class="subtle-btn rounded-full py-2.5 px-3 text-xs cursor-pointer min-h-[40px]">
+          Reset
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full px-4 py-2.5 text-xs tracking-wide opacity-0 translate-y-2 pointer-events-none whitespace-nowrap"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'varshu_bday_note_v6';
+      const STATIC_RECIPIENT = 'Varshu';
+      const STATIC_DATE = 'December 13, 2026';
+
+      const CANDLE_WISHES = [
+        "May all your dreams come true.",
+        "May your silliness and playfulness continue to grow with time.",
+        "May your entrepreneurial journey launch successfully and become a big success.",
+        "May your dream of becoming an influencer personality come true in the near future.",
+        "May all your anxiety, stress, and worries disappear, replaced by a fun, carefree environment that fosters both personal and professional growth.",
+        "May your travel bucket list get shorter as you explore new places and embark on the adventures you've always dreamed of.",
+        "May your foodie soul explore a wide variety of global cuisines and enjoy the best culinary experiences.",
+        "May we continue to irritate each other in the coming year as well."
+      ];
+
+      const DEFAULTS = {
+        recipient: STATIC_RECIPIENT,
+        eyebrow: 'A quiet note for your day',
+        message: "Wishing the most pleasant entry in my life a very Happy Birthday, Varshu. Here's to a wonderful year ahead—so glad you're here.",
+        signoff: 'Warmly,',
+        sender: 'Keshav',
+        theme: 'ivory',
+        soundOn: true
+      };
+
+      const state = {
+        ...DEFAULTS,
+        recipient: STATIC_RECIPIENT,
+        opened: false,
+        candleLit: true,
+        wishIndex: 0,
+        giftView: false,
+        drawerOpen: false
+      };
+
+      // DOM elements
+      const body = document.body;
+      const coverStage = document.getElementById('coverStage');
+      const cardStage = document.getElementById('cardStage');
+      const coverTitle = document.getElementById('coverTitle');
+      const coverDate = document.getElementById('coverDate');
+      const openCardBtn = document.getElementById('openCardBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const editBtn = document.getElementById('editBtn');
+
+      const cardEyebrow = document.getElementById('cardEyebrow');
+      const cardHeadline = document.getElementById('cardHeadline');
+      const cardMessage = document.getElementById('cardMessage');
+      const cardSignoff = document.getElementById('cardSignoff');
+      const cardSender = document.getElementById('cardSender');
+
+      const candleTrigger = document.getElementById('candleTrigger');
+      const flameGroup = document.getElementById('flameGroup');
+      const candleGlow = document.getElementById('candleGlow');
+      const smokePath = document.getElementById('smokePath');
+      const wishButtonLabel = document.getElementById('wishButtonLabel');
+      const wishReplyBlock = document.getElementById('wishReplyBlock');
+      const wishReply = document.getElementById('wishReply');
+      const wishCounter = document.getElementById('wishCounter');
+      const relightBtn = document.getElementById('relightBtn');
+
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const editorDrawer = document.getElementById('editorDrawer');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const inputEyebrow = document.getElementById('inputEyebrow');
+      const inputMessage = document.getElementById('inputMessage');
+      const inputSignoff = document.getElementById('inputSignoff');
+      const inputSender = document.getElementById('inputSender');
+      const themeButtons = document.querySelectorAll('.theme-choice');
+      const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const giftViewBtn = document.getElementById('giftViewBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const subtleFooter = document.getElementById('subtleFooter');
+      const toastEl = document.getElementById('toast');
+
+      // Lock static cover date
+      coverDate.textContent = STATIC_DATE;
+
+      // UTF-8 safe Base64 helpers
+      function encodeUTF8Base64(str) {
+        try {
+          if (typeof TextEncoder !== 'undefined') {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+              binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+          }
+        } catch (e) {
+          // Fallback below
+        }
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      function decodeUTF8Base64(base64) {
+        try {
+          if (typeof TextDecoder !== 'undefined') {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+          }
+        } catch (e) {
+          // Fallback below
+        }
+        return decodeURIComponent(escape(atob(base64)));
+      }
+
+      // Safely build shareable URL using window.location.href.split('#')[0]
+      function buildShareUrl() {
+        const baseUrl = window.location.href.split('#')[0];
+        const payload = {
+          recipient: STATIC_RECIPIENT,
+          eyebrow: state.eyebrow,
+          message: state.message,
+          signoff: state.signoff,
+          sender: state.sender,
+          theme: state.theme
+        };
+        const encoded = encodeUTF8Base64(JSON.stringify(payload));
+        return `${baseUrl}#note=${encoded}`;
+      }
+
+      function updateWhatsAppHref() {
+        try {
+          const shareUrl = buildShareUrl();
+          const text = `Happy Birthday ${STATIC_RECIPIENT}! Here's a little note for you: ${shareUrl}`;
+          whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        } catch (e) {
+          whatsappShareBtn.href = '#';
+        }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2800);
+      }
+
+      // Gentle Web Audio synth (warm piano-like chord chime)
+      let audioCtx = null;
+      function playChord(notes, spreadMs) {
+        if (!state.soundOn) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + (i * spreadMs) / 1000);
+
+            const start = now + (i * spreadMs) / 1000;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.045, start + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.2);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 2.3);
+          });
+        } catch (e) {
+          // Audio unavailable; fail silently
+        }
+      }
+
+      // Load saved state (hash takes priority for shared gift links)
+      function loadState() {
+        let loadedFromHash = false;
+        try {
+          if (window.location.hash && window.location.hash.startsWith('#note=')) {
+            const encoded = window.location.hash.slice(6);
+            const json = decodeUTF8Base64(encoded);
+            const parsed = JSON.parse(json);
+            Object.assign(state, DEFAULTS, parsed, { recipient: STATIC_RECIPIENT });
+            state.giftView = true;
+            loadedFromHash = true;
+          }
+        } catch (e) {
+          // Ignore malformed hash
+        }
+
+        if (!loadedFromHash) {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              Object.assign(state, DEFAULTS, parsed, { recipient: STATIC_RECIPIENT });
+            }
+          } catch (e) {
+            // localStorage blocked or empty
+          }
+        }
+      }
+
+      function saveState() {
+        try {
+          const payload = {
+            recipient: STATIC_RECIPIENT,
+            eyebrow: state.eyebrow,
+            message: state.message,
+            signoff: state.signoff,
+            sender: state.sender,
+            theme: state.theme,
+            soundOn: state.soundOn
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function render() {
+        // Theme
+        body.setAttribute('data-theme', state.theme);
+        themeButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-theme-choice') === state.theme;
+          btn.style.borderColor = isSelected ? 'var(--accent)' : 'var(--border)';
+          btn.style.backgroundColor = isSelected ? 'var(--accent-soft)' : 'transparent';
+        });
+
+        // Static recipient title & headline
+        coverTitle.textContent = `For ${STATIC_RECIPIENT}`;
+        coverDate.textContent = STATIC_DATE;
+        cardEyebrow.textContent = state.eyebrow.trim() || DEFAULTS.eyebrow;
+
+        cardHeadline.innerHTML = '';
+        cardHeadline.appendChild(document.createTextNode('Happy Birthday, '));
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'italic';
+        nameSpan.style.color = 'var(--accent)';
+        nameSpan.textContent = STATIC_RECIPIENT;
+        cardHeadline.appendChild(nameSpan);
+        cardHeadline.appendChild(document.createTextNode('.'));
+
+        cardMessage.textContent = state.message.trim() || DEFAULTS.message;
+        cardSignoff.textContent = state.signoff.trim();
+        cardSignoff.classList.toggle('hidden', !state.signoff.trim());
+
+        const sender = state.sender.trim();
+        cardSender.textContent = sender;
+        cardSender.classList.toggle('hidden', !sender);
+
+        // Stage visibility
+        if (state.opened) {
+          coverStage.classList.remove('stage-visible');
+          coverStage.classList.add('stage-hidden');
+          coverStage.setAttribute('aria-hidden', 'true');
+
+          cardStage.classList.remove('stage-hidden');
+          cardStage.classList.add('stage-visible');
+          cardStage.setAttribute('aria-hidden', 'false');
+        } else {
+          cardStage.classList.remove('stage-visible');
+          cardStage.classList.add('stage-hidden');
+          cardStage.setAttribute('aria-hidden', 'true');
+
+          coverStage.classList.remove('stage-hidden');
+          coverStage.classList.add('stage-visible');
+          coverStage.setAttribute('aria-hidden', 'false');
+        }
+
+        // Top controls
+        replayBtn.classList.toggle('hidden', !state.opened);
+        replayBtn.classList.toggle('flex', state.opened);
+        editBtn.classList.toggle('hidden', state.giftView);
+        editBtn.classList.toggle('flex', !state.giftView);
+
+        // Sound icon
+        soundOnIcon.classList.toggle('hidden', !state.soundOn);
+        soundOffIcon.classList.toggle('hidden', state.soundOn);
+
+        // Candle state
+        flameGroup.classList.toggle('flame-out', !state.candleLit);
+        candleGlow.classList.toggle('candle-glow-out', !state.candleLit);
+        wishButtonLabel.classList.toggle('hidden', !state.candleLit);
+        wishReplyBlock.classList.toggle('hidden', state.candleLit);
+
+        if (!state.candleLit) {
+          const currentNumber = state.wishIndex + 1;
+          wishCounter.textContent = `Wish ${currentNumber} of ${CANDLE_WISHES.length}`;
+          wishReply.textContent = CANDLE_WISHES[state.wishIndex];
+          relightBtn.textContent =
+            currentNumber === CANDLE_WISHES.length
+              ? 'Relight candle to replay wishes'
+              : 'Relight candle for next wish';
+        }
+
+        // Keep WhatsApp anchor live
+        updateWhatsAppHref();
+      }
+
+      function syncInputsFromState() {
+        inputEyebrow.value = state.eyebrow;
+        inputMessage.value = state.message;
+        inputSignoff.value = state.signoff;
+        inputSender.value = state.sender;
+      }
+
+      function setDrawer(open) {
+        state.drawerOpen = open;
+        if (open) {
+          syncInputsFromState();
+          updateWhatsAppHref();
+          drawerBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+          drawerBackdrop.classList.add('opacity-100');
+          editorDrawer.classList.remove('translate-x-full');
+        } else {
+          drawerBackdrop.classList.add('opacity-0', 'pointer-events-none');
+          drawerBackdrop.classList.remove('opacity-100');
+          editorDrawer.classList.add('translate-x-full');
+        }
+      }
+
+      // Ambient canvas: subtle floating dust + champagne shimmer burst on wish
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let burstParticles = [];
+      let animFrameId = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbientParticles() {
+        particles = [];
+        const count = Math.min(28, Math.max(14, Math.floor(window.innerWidth / 55)));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.4 + 0.5,
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: -Math.random() * 0.18 - 0.04,
+            alpha: Math.random() * 0.25 + 0.08
+          });
+        }
+      }
+
+      function triggerChampagneShimmer() {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight * 0.58;
+        for (let i = 0; i < 48; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 1.6 + 0.4;
+          burstParticles.push({
+            x: cx + (Math.random() - 0.5) * 40,
+            y: cy + (Math.random() - 0.5) * 20,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.9,
+            r: Math.random() * 2 + 0.8,
+            life: 1,
+            decay: Math.random() * 0.008 + 0.005
+          });
+        }
+      }
+
+      function drawLoop() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const rgb = getComputedStyle(body).getPropertyValue('--particle').trim() || '180, 142, 84';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+          ctx.fill();
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.014;
+          b.vx *= 0.992;
+          b.life -= b.decay;
+          if (b.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${b.life * 0.65})`;
+          ctx.fill();
+        }
+
+        animFrameId = requestAnimationFrame(drawLoop);
+      }
+
+      // Clipboard helper (iframe-safe)
+      function copyTextToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+
+        if (copied) {
+          showToast('Shareable link copied');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Shareable link copied');
+          }).catch(() => {
+            showToast('Copy unavailable here');
+          });
+        } else {
+          showToast('Copy unavailable here');
+        }
+      }
+
+      // Event Listeners
+      openCardBtn.addEventListener('click', () => {
+        state.opened = true;
+        playChord([261.63, 329.63, 392.0, 493.88], 75); // Cmaj7
+        render();
+      });
+
+      replayBtn.addEventListener('click', () => {
+        state.opened = false;
+        render();
+      });
+
+      soundBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        render();
+        if (state.soundOn) {
+          playChord([329.63, 493.88], 60);
+        }
+      });
+
+      candleTrigger.addEventListener('click', () => {
+        if (!state.candleLit) return;
+        state.candleLit = false;
+
+        smokePath.classList.remove('smoke-active');
+        void smokePath.offsetWidth;
+        smokePath.classList.add('smoke-active');
+
+        wishReplyBlock.classList.remove('wish-fade-in');
+        void wishReplyBlock.offsetWidth;
+        wishReplyBlock.classList.add('wish-fade-in');
+
+        playChord([293.66, 369.99, 440.0, 554.37], 90); // Dmaj7
+        triggerChampagneShimmer();
+        render();
+      });
+
+      relightBtn.addEventListener('click', () => {
+        state.candleLit = true;
+        state.wishIndex = (state.wishIndex + 1) % CANDLE_WISHES.length;
+        smokePath.classList.remove('smoke-active');
+        render();
+      });
+
+      editBtn.addEventListener('click', () => setDrawer(true));
+      closeDrawerBtn.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+
+      inputEyebrow.addEventListener('input', (e) => {
+        state.eyebrow = e.target.value;
+        saveState();
+        render();
+      });
+
+      inputMessage.addEventListener('input', (e) => {
+        state.message = e.target.value;
+        saveState();
+        render();
+      });
+
+      inputSignoff.addEventListener('input', (e) => {
+        state.signoff = e.target.value;
+        saveState();
+        render();
+      });
+
+      inputSender.addEventListener('input', (e) => {
+        state.sender = e.target.value;
+        saveState();
+        render();
+      });
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.getAttribute('data-theme-choice');
+          saveState();
+          render();
+        });
+      });
+
+      giftViewBtn.addEventListener('click', () => {
+        state.giftView = true;
+        state.opened = false;
+        state.candleLit = true;
+        state.wishIndex = 0;
+        setDrawer(false);
+        render();
+        showToast('Gift view active — double-click the footer to edit again');
+      });
+
+      subtleFooter.addEventListener('dblclick', () => {
+        if (state.giftView) {
+          state.giftView = false;
+          render();
+          showToast('Editor restored');
+        }
+      });
+
+      copyLinkBtn.addEventListener('click', () => {
+        try {
+          const url = buildShareUrl();
+          copyTextToClipboard(url);
+        } catch (e) {
+          showToast('Could not build link');
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        Object.assign(state, DEFAULTS, { recipient: STATIC_RECIPIENT });
+        state.candleLit = true;
+        state.wishIndex = 0;
+        saveState();
+        syncInputsFromState();
+        render();
+        showToast('Reset to default note');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.drawerOpen) {
+          setDrawer(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initAmbientParticles();
+      });
+
+      // Initialize
+      loadState();
+      syncInputsFromState();
+      resizeCanvas();
+      initAmbientParticles();
+      render();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      drawLoop();
+    })();
+  </script>
+</body>
+</html>
